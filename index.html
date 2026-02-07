@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardens | Premium Subscription Boxes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS THEMING & ACCESSIBILITY */
+        :root {
+            --forest: #1b4332;
+            --mint: #b7e4c7;
+            --clay: #b07d62;
+            --cream: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--cream); color: var(--forest); overflow-x: hidden; }
+
+        /* Navigation - Adaptive Layout  */
+        header {
+            background: var(--white);
+            padding: 1.5rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--forest); }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { 
+            text-decoration: none; 
+            color: var(--forest); 
+            font-weight: 600; 
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        /* Page Management Logic */
+        .page { display: none; padding-top: 100px; animation: fadeIn 0.5s ease; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Hero Styling */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=1500');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 20px; }
+
+        /* Content Sections */
+        .container { padding: 60px 10%; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 40px; text-align: center; }
+
+        /* Boxes Offered  */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--white); padding: 40px; border-radius: 15px; border-left: 8px solid var(--clay); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .card h3 { margin-bottom: 15px; color: var(--clay); }
+
+        /* Activities offered  */
+        .activity-box { background: var(--forest); color: var(--mint); padding: 40px; border-radius: 20px; margin-top: 20px; }
+        .activity-box ul { list-style: none; column-count: 2; }
+        .activity-box li { margin-bottom: 15px; padding-left: 20px; position: relative; }
+        .activity-box li::before { content: '🌿'; position: absolute; left: 0; }
+
+        /* Contact Form  */
+        .contact-form { max-width: 600px; margin: 0 auto; background: var(--white); padding: 40px; border-radius: 20px; }
+        input, textarea { width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .btn { background: var(--forest); color: var(--white); padding: 15px 40px; border: none; border-radius: 50px; cursor: pointer; font-weight: 700; width: 100%; }
+
+        /* Footer */
+        footer { background: var(--forest); color: var(--white); padding: 40px 10%; text-align: center; margin-top: 50px; }
+
+        /* Mobile Optimization  */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Gardens.</div>
+        <nav>
+            <ul>
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="showPage('boxes')">Boxes</a></li>
+                <li><a onclick="showPage('activities')">Activities</a></li>
+                <li><a onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="home" class="page active">
+        <section class="hero">
+            <h1>Nature in a Box</h1>
+            <p>Sustainable gardening for beginners and experts across Europe, Asia, and NZ[cite: 39].</p>
+            <button class="btn" style="width: auto; margin-top: 20px;" onclick="showPage('boxes')">View Our Boxes</button>
+        </section>
+        <div class="container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <p style="text-align: center;">We provide modern and engaging designs for your green space with accessibility features for all.</p>
+        </div>
+    </main>
+
+    <section id="boxes" class="page">
+        <div class="container">
+            <h2 class="section-title">Our Premium Boxes </h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Oddbox</h3>
+                    <p>Wonky vegetables rejected by supermarkets. Includes a blog, weekly deliveries, and vegetable seeds.</p>
+                </div>
+                <div class="card">
+                    <h3>Flourish</h3>
+                    <p>Four boxes a year. Includes seeds with seed trays and a watering can.</p>
+                </div>
+                <div class="card">
+                    <h3>Cottage</h3>
+                    <p>Monthly box featuring wild flower seeds, fact cards, seed markers, and twine.</p>
+                </div>
+            </div>
+            <p style="margin-top: 40px; text-align: center; font-style: italic;">Note: Custom boxes for corporate gifts require direct contact.</p>
+        </div>
+    </section>
+
+    <section id="activities" class="page">
+        <div class="container">
+            <h2 class="section-title">Community Activities </h2>
+            <div class="activity-box">
+                <ul>
+                    <li>Open gardens </li>
+                    <li>Monthly checklists </li>
+                    <li>Greenhouse tips </li>
+                    <li>Garden maintenance advice </li>
+                    <li>Allotment jobs </li>
+                    <li>Plant diary & notes </li>
+                    <li>Photographic competitions </li>
+                    <li>Online advice talks </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="page">
+        <div class="container">
+            <h2 class="section-title">Get In Touch </h2>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email Address" required>
+                    <textarea rows="5" placeholder="Inquire about custom boxes or advice... "></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Gardens. All rights reserved</p>
+    </footer>
+
+    <script>
+        // FUNCTION TO HANDLE PAGE SWITCHING
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Form Submission Logic [cite: 143]
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your inquiry has been sent to the Gardens team.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
